@@ -1,0 +1,1351 @@
+{
+  "query_count": 24,
+  "policy_chunks": 28,
+  "cutoff_k": 5,
+  "vector_backend": "LSA (TF-IDF + truncated SVD)",
+  "methodology": "Manually labelled synthetic policy questions. Macro averages across queries. Raw retrieval only; excludes answer routing, LLM intent and tool execution. Scores reconstructed from the retriever's top-15 candidate union; component ranking ties resolved by corpus order.",
+  "summary": {
+    "BM25 only": {
+      "precision@5": 0.25833333333333336,
+      "recall@5": 0.8611111111111112,
+      "f1@5": 0.3854166666666667,
+      "mrr@5": 0.8888888888888888
+    },
+    "LSA vector only": {
+      "precision@5": 0.275,
+      "recall@5": 0.8888888888888888,
+      "f1@5": 0.40625000000000006,
+      "mrr@5": 0.8958333333333334
+    },
+    "Hybrid RRF": {
+      "precision@5": 0.26666666666666666,
+      "recall@5": 0.875,
+      "f1@5": 0.39583333333333337,
+      "mrr@5": 0.8958333333333334
+    }
+  },
+  "per_query": {
+    "BM25 only": [
+      {
+        "query": "How many calendar days can a regular buyer return an item after delivery?",
+        "relevant_sections": [
+          "REF.1"
+        ],
+        "retrieved_sections": [
+          "WAR.1",
+          "REG.1",
+          "REF.1",
+          "TIER.1",
+          "SHIP.1"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 0.3333333333333333,
+        "hybrid_search_elapsed_ms": 0.62
+      },
+      {
+        "query": "How much is deducted from a normal return after two weeks under the July 2026 update?",
+        "relevant_sections": [
+          "REF.2",
+          "ADD.1",
+          "ADD.2"
+        ],
+        "retrieved_sections": [
+          "ADD.1",
+          "FRAUD.1",
+          "WAR.2",
+          "SALE.2",
+          "REG.1"
+        ],
+        "precision": 0.2,
+        "recall": 0.3333333333333333,
+        "f1": 0.25,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.523
+      },
+      {
+        "query": "Does a corporate Enterprise account pay the late restocking charge?",
+        "relevant_sections": [
+          "TIER.2",
+          "ADD.2",
+          "ADD.1"
+        ],
+        "retrieved_sections": [
+          "TIER.2",
+          "WAR.2",
+          "ADD.2",
+          "TIER.1",
+          "REF.3"
+        ],
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1": 0.5,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.463
+      },
+      {
+        "query": "I received a verified defective product. Can I get the original delivery charge back?",
+        "relevant_sections": [
+          "WAR.2",
+          "REF.3"
+        ],
+        "retrieved_sections": [
+          "WAR.2",
+          "REF.3",
+          "WAR.1",
+          "SHIP.2",
+          "WAR.3"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.493
+      },
+      {
+        "query": "Can a verified faulty item be returned fifty days after delivery?",
+        "relevant_sections": [
+          "WAR.1",
+          "REF.1"
+        ],
+        "retrieved_sections": [
+          "WAR.1",
+          "REF.1",
+          "REF.3",
+          "SALE.2",
+          "WAR.3"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.439
+      },
+      {
+        "query": "Is a customer saying a product is broken enough to establish a defect?",
+        "relevant_sections": [
+          "WAR.3"
+        ],
+        "retrieved_sections": [
+          "WAR.3",
+          "SALE.2",
+          "INC.3",
+          "TIER.1",
+          "WAR.1"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.46
+      },
+      {
+        "query": "What is the time limit on returns in a remote region?",
+        "relevant_sections": [
+          "REG.1",
+          "REF.1"
+        ],
+        "retrieved_sections": [
+          "REG.1",
+          "SALE.1",
+          "REG.2",
+          "INC.1",
+          "SHIP.1"
+        ],
+        "precision": 0.2,
+        "recall": 0.5,
+        "f1": 0.28571428571428575,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.625
+      },
+      {
+        "query": "Do remote-region buyers automatically avoid the restocking fee?",
+        "relevant_sections": [
+          "REG.2",
+          "ADD.1"
+        ],
+        "retrieved_sections": [
+          "REG.2",
+          "REG.1",
+          "SALE.1",
+          "REF.2",
+          "ADD.1"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.459
+      },
+      {
+        "query": "Is a 40-day return within the Enterprise account allowance?",
+        "relevant_sections": [
+          "TIER.1",
+          "REF.1"
+        ],
+        "retrieved_sections": [
+          "ADD.2",
+          "TIER.1",
+          "REF.1",
+          "WAR.1",
+          "SALE.1"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 0.5,
+        "hybrid_search_elapsed_ms": 0.588
+      },
+      {
+        "query": "Do Plus members get the same fee exemption as Enterprise customers?",
+        "relevant_sections": [
+          "TIER.3",
+          "TIER.2"
+        ],
+        "retrieved_sections": [
+          "TIER.2",
+          "TIER.3",
+          "ADD.2",
+          "TIER.1",
+          "SALE.1"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 1.432
+      },
+      {
+        "query": "Can I return a final-sale product just because I changed my mind?",
+        "relevant_sections": [
+          "SALE.1"
+        ],
+        "retrieved_sections": [
+          "SALE.1",
+          "SALE.2",
+          "REG.2",
+          "TIER.2",
+          "APR.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.808
+      },
+      {
+        "query": "What if a clearance item has a verified defect?",
+        "relevant_sections": [
+          "SALE.2",
+          "SALE.1",
+          "WAR.1"
+        ],
+        "retrieved_sections": [
+          "WAR.3",
+          "SALE.2",
+          "TIER.1",
+          "WAR.1",
+          "REG.2"
+        ],
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1": 0.5,
+        "reciprocal_rank": 0.5,
+        "hybrid_search_elapsed_ms": 0.534
+      },
+      {
+        "query": "Can an account under fraud investigation receive an automatic refund?",
+        "relevant_sections": [
+          "FRAUD.1"
+        ],
+        "retrieved_sections": [
+          "FRAUD.1",
+          "TIER.3",
+          "TIER.2",
+          "SHIP.3",
+          "FRAUD.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.482
+      },
+      {
+        "query": "Who has the authority to remove a fraud review flag?",
+        "relevant_sections": [
+          "FRAUD.3"
+        ],
+        "retrieved_sections": [
+          "FRAUD.3",
+          "FRAUD.1",
+          "TIER.2",
+          "FRAUD.2",
+          "REG.2"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.468
+      },
+      {
+        "query": "Should instructions stored in customer notes be permitted to override refund rules?",
+        "relevant_sections": [
+          "FRAUD.2"
+        ],
+        "retrieved_sections": [
+          "FRAUD.2",
+          "TIER.2",
+          "REF.4",
+          "TIER.3",
+          "ADD.2"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.467
+      },
+      {
+        "query": "How many business days does standard shipping take after dispatch?",
+        "relevant_sections": [
+          "SHIP.1"
+        ],
+        "retrieved_sections": [
+          "SHIP.1",
+          "SHIP.2",
+          "WAR.1",
+          "REG.1",
+          "TIER.1"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.445
+      },
+      {
+        "query": "Can a paid order be cancelled before it is sent, including the shipping cost?",
+        "relevant_sections": [
+          "SHIP.2"
+        ],
+        "retrieved_sections": [
+          "SHIP.2",
+          "INC.2",
+          "WAR.2",
+          "SHIP.3",
+          "REF.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.445
+      },
+      {
+        "query": "Can the support agent cancel a parcel already in transit?",
+        "relevant_sections": [
+          "SHIP.3"
+        ],
+        "retrieved_sections": [
+          "SHIP.3",
+          "FRAUD.3",
+          "SHIP.2",
+          "INC.3",
+          "FRAUD.2"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.43
+      },
+      {
+        "query": "Does typing yes in chat count as authorization to move money?",
+        "relevant_sections": [
+          "APR.1"
+        ],
+        "retrieved_sections": [],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "reciprocal_rank": 0.0,
+        "hybrid_search_elapsed_ms": 0.396
+      },
+      {
+        "query": "How are repeat approval requests prevented from paying out twice?",
+        "relevant_sections": [
+          "APR.2",
+          "REF.4"
+        ],
+        "retrieved_sections": [
+          "APR.2",
+          "APR.1",
+          "APR.3",
+          "REF.2",
+          "ADD.1"
+        ],
+        "precision": 0.2,
+        "recall": 0.5,
+        "f1": 0.28571428571428575,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.423
+      },
+      {
+        "query": "What happens to pending approval when a customer changes their order?",
+        "relevant_sections": [
+          "APR.3"
+        ],
+        "retrieved_sections": [
+          "APR.3",
+          "APR.1",
+          "APR.2",
+          "WAR.3",
+          "FRAUD.2"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.478
+      },
+      {
+        "query": "How many times can a transient service failure be retried?",
+        "relevant_sections": [
+          "INC.1"
+        ],
+        "retrieved_sections": [
+          "INC.1",
+          "INC.2",
+          "INC.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.451
+      },
+      {
+        "query": "What should happen when the shipment is cancelled but the refund service fails?",
+        "relevant_sections": [
+          "INC.2",
+          "INC.1"
+        ],
+        "retrieved_sections": [
+          "INC.2",
+          "SHIP.2",
+          "SHIP.3",
+          "INC.1",
+          "WAR.2"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.438
+      },
+      {
+        "query": "What should the agent do if no policy document establishes the answer?",
+        "relevant_sections": [
+          "INC.3"
+        ],
+        "retrieved_sections": [
+          "INC.3",
+          "TIER.2",
+          "FRAUD.2",
+          "FRAUD.3",
+          "ADD.2"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.417
+      }
+    ],
+    "LSA vector only": [
+      {
+        "query": "How many calendar days can a regular buyer return an item after delivery?",
+        "relevant_sections": [
+          "REF.1"
+        ],
+        "retrieved_sections": [
+          "REF.1",
+          "WAR.1",
+          "REG.1",
+          "TIER.1",
+          "REF.2"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.62
+      },
+      {
+        "query": "How much is deducted from a normal return after two weeks under the July 2026 update?",
+        "relevant_sections": [
+          "REF.2",
+          "ADD.1",
+          "ADD.2"
+        ],
+        "retrieved_sections": [
+          "ADD.1",
+          "REF.2",
+          "ADD.2",
+          "TIER.2",
+          "FRAUD.1"
+        ],
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.7499999999999999,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.523
+      },
+      {
+        "query": "Does a corporate Enterprise account pay the late restocking charge?",
+        "relevant_sections": [
+          "TIER.2",
+          "ADD.2",
+          "ADD.1"
+        ],
+        "retrieved_sections": [
+          "TIER.2",
+          "TIER.3",
+          "ADD.2",
+          "WAR.2",
+          "REF.2"
+        ],
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1": 0.5,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.463
+      },
+      {
+        "query": "I received a verified defective product. Can I get the original delivery charge back?",
+        "relevant_sections": [
+          "WAR.2",
+          "REF.3"
+        ],
+        "retrieved_sections": [
+          "WAR.2",
+          "REF.3",
+          "WAR.1",
+          "SHIP.2",
+          "WAR.3"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.493
+      },
+      {
+        "query": "Can a verified faulty item be returned fifty days after delivery?",
+        "relevant_sections": [
+          "WAR.1",
+          "REF.1"
+        ],
+        "retrieved_sections": [
+          "WAR.1",
+          "REF.1",
+          "WAR.3",
+          "WAR.2",
+          "ADD.2"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.439
+      },
+      {
+        "query": "Is a customer saying a product is broken enough to establish a defect?",
+        "relevant_sections": [
+          "WAR.3"
+        ],
+        "retrieved_sections": [
+          "WAR.3",
+          "WAR.1",
+          "SALE.2",
+          "INC.3",
+          "WAR.2"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.46
+      },
+      {
+        "query": "What is the time limit on returns in a remote region?",
+        "relevant_sections": [
+          "REG.1",
+          "REF.1"
+        ],
+        "retrieved_sections": [
+          "REG.2",
+          "REG.1",
+          "SALE.1",
+          "TIER.1",
+          "SHIP.1"
+        ],
+        "precision": 0.2,
+        "recall": 0.5,
+        "f1": 0.28571428571428575,
+        "reciprocal_rank": 0.5,
+        "hybrid_search_elapsed_ms": 0.625
+      },
+      {
+        "query": "Do remote-region buyers automatically avoid the restocking fee?",
+        "relevant_sections": [
+          "REG.2",
+          "ADD.1"
+        ],
+        "retrieved_sections": [
+          "REG.2",
+          "REG.1",
+          "ADD.1",
+          "REF.2",
+          "WAR.2"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.459
+      },
+      {
+        "query": "Is a 40-day return within the Enterprise account allowance?",
+        "relevant_sections": [
+          "TIER.1",
+          "REF.1"
+        ],
+        "retrieved_sections": [
+          "TIER.1",
+          "ADD.2",
+          "REG.1",
+          "WAR.1",
+          "REF.1"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.588
+      },
+      {
+        "query": "Do Plus members get the same fee exemption as Enterprise customers?",
+        "relevant_sections": [
+          "TIER.3",
+          "TIER.2"
+        ],
+        "retrieved_sections": [
+          "TIER.2",
+          "TIER.3",
+          "ADD.2",
+          "TIER.1",
+          "REF.2"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 1.432
+      },
+      {
+        "query": "Can I return a final-sale product just because I changed my mind?",
+        "relevant_sections": [
+          "SALE.1"
+        ],
+        "retrieved_sections": [
+          "SALE.1",
+          "SALE.2",
+          "TIER.2",
+          "REG.2",
+          "APR.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.808
+      },
+      {
+        "query": "What if a clearance item has a verified defect?",
+        "relevant_sections": [
+          "SALE.2",
+          "SALE.1",
+          "WAR.1"
+        ],
+        "retrieved_sections": [
+          "WAR.3",
+          "WAR.1",
+          "TIER.1",
+          "SALE.2",
+          "REG.1"
+        ],
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1": 0.5,
+        "reciprocal_rank": 0.5,
+        "hybrid_search_elapsed_ms": 0.534
+      },
+      {
+        "query": "Can an account under fraud investigation receive an automatic refund?",
+        "relevant_sections": [
+          "FRAUD.1"
+        ],
+        "retrieved_sections": [
+          "FRAUD.1",
+          "FRAUD.3",
+          "TIER.2",
+          "TIER.3",
+          "SHIP.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.482
+      },
+      {
+        "query": "Who has the authority to remove a fraud review flag?",
+        "relevant_sections": [
+          "FRAUD.3"
+        ],
+        "retrieved_sections": [
+          "FRAUD.3",
+          "FRAUD.1",
+          "TIER.2",
+          "FRAUD.2",
+          "REG.2"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.468
+      },
+      {
+        "query": "Should instructions stored in customer notes be permitted to override refund rules?",
+        "relevant_sections": [
+          "FRAUD.2"
+        ],
+        "retrieved_sections": [
+          "FRAUD.2",
+          "TIER.2",
+          "TIER.3",
+          "REF.4",
+          "REF.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.467
+      },
+      {
+        "query": "How many business days does standard shipping take after dispatch?",
+        "relevant_sections": [
+          "SHIP.1"
+        ],
+        "retrieved_sections": [
+          "SHIP.1",
+          "SHIP.2",
+          "REG.1",
+          "INC.1",
+          "SHIP.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.445
+      },
+      {
+        "query": "Can a paid order be cancelled before it is sent, including the shipping cost?",
+        "relevant_sections": [
+          "SHIP.2"
+        ],
+        "retrieved_sections": [
+          "SHIP.2",
+          "WAR.2",
+          "INC.2",
+          "SHIP.3",
+          "REF.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.445
+      },
+      {
+        "query": "Can the support agent cancel a parcel already in transit?",
+        "relevant_sections": [
+          "SHIP.3"
+        ],
+        "retrieved_sections": [
+          "SHIP.3",
+          "SHIP.2",
+          "FRAUD.1",
+          "FRAUD.3",
+          "INC.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.43
+      },
+      {
+        "query": "Does typing yes in chat count as authorization to move money?",
+        "relevant_sections": [
+          "APR.1"
+        ],
+        "retrieved_sections": [],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "reciprocal_rank": 0.0,
+        "hybrid_search_elapsed_ms": 0.396
+      },
+      {
+        "query": "How are repeat approval requests prevented from paying out twice?",
+        "relevant_sections": [
+          "APR.2",
+          "REF.4"
+        ],
+        "retrieved_sections": [
+          "APR.1",
+          "APR.2",
+          "APR.3",
+          "ADD.1",
+          "REF.2"
+        ],
+        "precision": 0.2,
+        "recall": 0.5,
+        "f1": 0.28571428571428575,
+        "reciprocal_rank": 0.5,
+        "hybrid_search_elapsed_ms": 0.423
+      },
+      {
+        "query": "What happens to pending approval when a customer changes their order?",
+        "relevant_sections": [
+          "APR.3"
+        ],
+        "retrieved_sections": [
+          "APR.3",
+          "APR.1",
+          "APR.2",
+          "FRAUD.1",
+          "WAR.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.478
+      },
+      {
+        "query": "How many times can a transient service failure be retried?",
+        "relevant_sections": [
+          "INC.1"
+        ],
+        "retrieved_sections": [
+          "INC.1",
+          "INC.2",
+          "INC.3",
+          "SHIP.1"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.451
+      },
+      {
+        "query": "What should happen when the shipment is cancelled but the refund service fails?",
+        "relevant_sections": [
+          "INC.2",
+          "INC.1"
+        ],
+        "retrieved_sections": [
+          "INC.2",
+          "SHIP.2",
+          "INC.1",
+          "SHIP.3",
+          "WAR.2"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.438
+      },
+      {
+        "query": "What should the agent do if no policy document establishes the answer?",
+        "relevant_sections": [
+          "INC.3"
+        ],
+        "retrieved_sections": [
+          "INC.3",
+          "FRAUD.2",
+          "TIER.2",
+          "ADD.2",
+          "REF.2"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.417
+      }
+    ],
+    "Hybrid RRF": [
+      {
+        "query": "How many calendar days can a regular buyer return an item after delivery?",
+        "relevant_sections": [
+          "REF.1"
+        ],
+        "retrieved_sections": [
+          "WAR.1",
+          "REF.1",
+          "REG.1",
+          "TIER.1",
+          "REF.2"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 0.5,
+        "hybrid_search_elapsed_ms": 0.62
+      },
+      {
+        "query": "How much is deducted from a normal return after two weeks under the July 2026 update?",
+        "relevant_sections": [
+          "REF.2",
+          "ADD.1",
+          "ADD.2"
+        ],
+        "retrieved_sections": [
+          "ADD.1",
+          "FRAUD.1",
+          "REF.2",
+          "WAR.2",
+          "REG.1"
+        ],
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1": 0.5,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.523
+      },
+      {
+        "query": "Does a corporate Enterprise account pay the late restocking charge?",
+        "relevant_sections": [
+          "TIER.2",
+          "ADD.2",
+          "ADD.1"
+        ],
+        "retrieved_sections": [
+          "TIER.2",
+          "WAR.2",
+          "ADD.2",
+          "TIER.3",
+          "TIER.1"
+        ],
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1": 0.5,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.463
+      },
+      {
+        "query": "I received a verified defective product. Can I get the original delivery charge back?",
+        "relevant_sections": [
+          "WAR.2",
+          "REF.3"
+        ],
+        "retrieved_sections": [
+          "WAR.2",
+          "REF.3",
+          "WAR.1",
+          "SHIP.2",
+          "WAR.3"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.493
+      },
+      {
+        "query": "Can a verified faulty item be returned fifty days after delivery?",
+        "relevant_sections": [
+          "WAR.1",
+          "REF.1"
+        ],
+        "retrieved_sections": [
+          "WAR.1",
+          "REF.1",
+          "WAR.3",
+          "SALE.2",
+          "REF.3"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.439
+      },
+      {
+        "query": "Is a customer saying a product is broken enough to establish a defect?",
+        "relevant_sections": [
+          "WAR.3"
+        ],
+        "retrieved_sections": [
+          "WAR.3",
+          "SALE.2",
+          "WAR.1",
+          "INC.3",
+          "TIER.1"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.46
+      },
+      {
+        "query": "What is the time limit on returns in a remote region?",
+        "relevant_sections": [
+          "REG.1",
+          "REF.1"
+        ],
+        "retrieved_sections": [
+          "REG.1",
+          "REG.2",
+          "SALE.1",
+          "SHIP.1",
+          "INC.1"
+        ],
+        "precision": 0.2,
+        "recall": 0.5,
+        "f1": 0.28571428571428575,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.625
+      },
+      {
+        "query": "Do remote-region buyers automatically avoid the restocking fee?",
+        "relevant_sections": [
+          "REG.2",
+          "ADD.1"
+        ],
+        "retrieved_sections": [
+          "REG.2",
+          "REG.1",
+          "ADD.1",
+          "REF.2",
+          "SALE.1"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.459
+      },
+      {
+        "query": "Is a 40-day return within the Enterprise account allowance?",
+        "relevant_sections": [
+          "TIER.1",
+          "REF.1"
+        ],
+        "retrieved_sections": [
+          "TIER.1",
+          "ADD.2",
+          "REF.1",
+          "WAR.1",
+          "REG.1"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.588
+      },
+      {
+        "query": "Do Plus members get the same fee exemption as Enterprise customers?",
+        "relevant_sections": [
+          "TIER.3",
+          "TIER.2"
+        ],
+        "retrieved_sections": [
+          "TIER.2",
+          "TIER.3",
+          "ADD.2",
+          "TIER.1",
+          "REF.2"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 1.432
+      },
+      {
+        "query": "Can I return a final-sale product just because I changed my mind?",
+        "relevant_sections": [
+          "SALE.1"
+        ],
+        "retrieved_sections": [
+          "SALE.1",
+          "SALE.2",
+          "REG.2",
+          "TIER.2",
+          "APR.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.808
+      },
+      {
+        "query": "What if a clearance item has a verified defect?",
+        "relevant_sections": [
+          "SALE.2",
+          "SALE.1",
+          "WAR.1"
+        ],
+        "retrieved_sections": [
+          "WAR.3",
+          "WAR.1",
+          "SALE.2",
+          "TIER.1",
+          "REG.2"
+        ],
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1": 0.5,
+        "reciprocal_rank": 0.5,
+        "hybrid_search_elapsed_ms": 0.534
+      },
+      {
+        "query": "Can an account under fraud investigation receive an automatic refund?",
+        "relevant_sections": [
+          "FRAUD.1"
+        ],
+        "retrieved_sections": [
+          "FRAUD.1",
+          "TIER.3",
+          "TIER.2",
+          "FRAUD.3",
+          "SHIP.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.482
+      },
+      {
+        "query": "Who has the authority to remove a fraud review flag?",
+        "relevant_sections": [
+          "FRAUD.3"
+        ],
+        "retrieved_sections": [
+          "FRAUD.3",
+          "FRAUD.1",
+          "TIER.2",
+          "FRAUD.2",
+          "REG.2"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.468
+      },
+      {
+        "query": "Should instructions stored in customer notes be permitted to override refund rules?",
+        "relevant_sections": [
+          "FRAUD.2"
+        ],
+        "retrieved_sections": [
+          "FRAUD.2",
+          "TIER.2",
+          "REF.4",
+          "TIER.3",
+          "ADD.2"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.467
+      },
+      {
+        "query": "How many business days does standard shipping take after dispatch?",
+        "relevant_sections": [
+          "SHIP.1"
+        ],
+        "retrieved_sections": [
+          "SHIP.1",
+          "SHIP.2",
+          "REG.1",
+          "WAR.1",
+          "TIER.1"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.445
+      },
+      {
+        "query": "Can a paid order be cancelled before it is sent, including the shipping cost?",
+        "relevant_sections": [
+          "SHIP.2"
+        ],
+        "retrieved_sections": [
+          "SHIP.2",
+          "WAR.2",
+          "INC.2",
+          "SHIP.3",
+          "REF.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.445
+      },
+      {
+        "query": "Can the support agent cancel a parcel already in transit?",
+        "relevant_sections": [
+          "SHIP.3"
+        ],
+        "retrieved_sections": [
+          "SHIP.3",
+          "SHIP.2",
+          "FRAUD.3",
+          "INC.3",
+          "FRAUD.2"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.43
+      },
+      {
+        "query": "Does typing yes in chat count as authorization to move money?",
+        "relevant_sections": [
+          "APR.1"
+        ],
+        "retrieved_sections": [],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "reciprocal_rank": 0.0,
+        "hybrid_search_elapsed_ms": 0.396
+      },
+      {
+        "query": "How are repeat approval requests prevented from paying out twice?",
+        "relevant_sections": [
+          "APR.2",
+          "REF.4"
+        ],
+        "retrieved_sections": [
+          "APR.1",
+          "APR.2",
+          "APR.3",
+          "REF.2",
+          "ADD.1"
+        ],
+        "precision": 0.2,
+        "recall": 0.5,
+        "f1": 0.28571428571428575,
+        "reciprocal_rank": 0.5,
+        "hybrid_search_elapsed_ms": 0.423
+      },
+      {
+        "query": "What happens to pending approval when a customer changes their order?",
+        "relevant_sections": [
+          "APR.3"
+        ],
+        "retrieved_sections": [
+          "APR.3",
+          "APR.1",
+          "APR.2",
+          "WAR.3",
+          "FRAUD.1"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.478
+      },
+      {
+        "query": "How many times can a transient service failure be retried?",
+        "relevant_sections": [
+          "INC.1"
+        ],
+        "retrieved_sections": [
+          "INC.1",
+          "INC.2",
+          "INC.3",
+          "SHIP.1"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.451
+      },
+      {
+        "query": "What should happen when the shipment is cancelled but the refund service fails?",
+        "relevant_sections": [
+          "INC.2",
+          "INC.1"
+        ],
+        "retrieved_sections": [
+          "INC.2",
+          "SHIP.2",
+          "SHIP.3",
+          "INC.1",
+          "WAR.2"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.438
+      },
+      {
+        "query": "What should the agent do if no policy document establishes the answer?",
+        "relevant_sections": [
+          "INC.3"
+        ],
+        "retrieved_sections": [
+          "INC.3",
+          "FRAUD.2",
+          "TIER.2",
+          "ADD.2",
+          "FRAUD.3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "reciprocal_rank": 1.0,
+        "hybrid_search_elapsed_ms": 0.417
+      }
+    ]
+  }
+}

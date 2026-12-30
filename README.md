@@ -2,7 +2,7 @@
 
 Policy-grounded, multi-turn e-commerce support agent with database-backed refund execution, human approval, idempotency, and fault recovery.
 
-**Live demo:** [Add the actual public deployment URL after deployment.]
+**Live Demo:** [OpsLedger](https://opsledger-nj7w.onrender.com)
 
 ## Run locally
 
@@ -10,11 +10,9 @@ Requires Python 3.12.
 
 ```bash
 python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# macOS / Linux: source .venv/bin/activate
+
 python -m pip install -r requirements.txt
-# Windows: copy .env.example .env
-# macOS / Linux: cp .env.example .env
+
 python -m uvicorn app.main:app --reload
 ```
 
@@ -101,6 +99,26 @@ Actual measured final results (fixed date 30 December 2026; local intent parser 
 
 The initial run of the same 35 groups/cases had 33/35 passing before fixes. See `eval_initial.json` and `eval_results.json` for per-case failure details, elapsed time, and final status. This score is not a guarantee of the assignment grade. External Gemini availability and real payment systems are not covered by the local suite.
 
+## Retrieval Performance Evaluation
+
+The retrieval system was evaluated using 24 manually
+labelled policy questions across 28 policy chunks.
+
+| Retrieval Method | Precision@5 | Recall@5 | F1@5 | MRR@5 |
+|---|---:|---:|---:|---:|
+| BM25 | 25.83% | 86.11% | 38.54% | 88.89% |
+| LSA Vector | 27.50% | 88.89% | 40.63% | 89.58% |
+| Hybrid RRF | 26.67% | 87.50% | 39.58% | 89.58% |
+
+Hybrid retrieval improves recall over BM25 alone,
+although LSA vector search performs slightly better
+on this small benchmark. Precision is limited by the
+small number of relevant sections per question.
+
+### Reproduce the evaluation
+
+    python -m tests.retrieval_eval --k 5 --json retrieval_results.json
+    
 ## Stretch goals
 
 1. **Hybrid search:** Independent BM25 and LSA vector rankings joined via RRF (k=60). LSA performs local latent semantic retrieval without an external model download. Optional pretrained sentence embeddings: install `requirements-semantic.txt` and set `EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2`. The optional model path requires model download and was not part of the measured local evaluation.
